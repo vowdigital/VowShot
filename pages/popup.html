@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>VowShot</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="g-logo" viewBox="0 0 128 128">
+      <g fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 40V28a14 14 0 0 1 14-14h12"/><path d="M88 14h12a14 14 0 0 1 14 14v12"/>
+        <path d="M114 88v12a14 14 0 0 1-14 14H88"/><path d="M40 114H28a14 14 0 0 1-14-14V88"/>
+      </g>
+      <path d="M79 34h19L73 96H57z" fill="currentColor" fill-opacity=".72"/>
+      <path d="M30 34h19l24 62H57z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 4h2M9 4h2M14 4h2M4 9v2M4 14v2M4 19h2M9 19h2M19 4v2M19 9v2" /><path d="m12.5 11.5 8 3-3.6 1.3-1.3 3.7z"/></symbol>
+    <symbol id="i-visible" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><rect x="6" y="7" width="12" height="7" rx="1" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><rect x="6" y="12" width="5" height="5" rx="1" fill="currentColor" stroke="none"/><rect x="13" y="12" width="5" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 19.5h8M12 16.5v3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <header class="head">
+    <img class="logo" src="../icons/icon48.png" alt="VowShot" title="VowShot" width="26" height="26">
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="capture" role="tab" data-tip="Captura de tela"><svg class="icon"><use href="#i-frame"/></svg></button>
+      <button class="tab" data-tab="video" role="tab" data-tip="Gravação de vídeo"><svg class="icon"><use href="#i-video"/></svg></button>
+      <button class="tab" data-tab="tools" role="tab" data-tip="Ferramentas"><svg class="icon"><use href="#i-chip"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Captura -->
+    <section class="panel" data-panel="capture">
+      <button class="hero" id="go-full" data-tip="Capturar a página inteira · Alt+Shift+F">
+        <span class="hero-icon"><svg><use href="#g-logo"/></svg></span>
+        <svg class="hero-chev"><use href="#i-chev"/></svg>
+        <span class="hero-text">Iniciar</span>
+      </button>
+      <div class="cards">
+        <button class="card" id="go-area" data-tip="Selecionar área · Alt+Shift+S"><svg class="icon"><use href="#i-area"/></svg></button>
+        <button class="card" id="go-visible" data-tip="Área visível · Alt+Shift+V"><svg class="icon"><use href="#i-visible"/></svg></button>
+        <button class="card" id="go-desktop" data-tip="Tela ou janela do computador"><svg class="icon"><use href="#i-desktop"/></svg></button>
+      </div>
+    </section>
+
+    <!-- Vídeo -->
+    <section class="panel" data-panel="video" hidden>
+      <button class="hero" id="rec-start" data-tip="Gravar a tela, uma janela ou uma aba">
+        <span class="hero-icon"><svg class="icon big"><use href="#i-video"/></svg></span>
+        <svg class="hero-chev"><use href="#i-chev"/></svg>
+        <span class="hero-text">Iniciar</span>
+      </button>
+      <button class="hero recording" id="rec-stop" hidden>
+        <span class="hero-icon"><span class="rec-dot"></span></span>
+        <span class="hero-text"><span id="rec-time">00:00</span><small>Gravando · clique para parar</small></span>
+      </button>
+      <div class="cards">
+        <button class="card toggle" id="opt-mic" data-tip="Microfone"><svg class="icon"><use href="#i-mic"/></svg></button>
+        <button class="card toggle" id="opt-sys" data-tip="Áudio do sistema / da aba"><svg class="icon"><use href="#i-speaker"/></svg></button>
+        <button class="card toggle" id="opt-cam" data-tip="Câmera flutuante"><svg class="icon"><use href="#i-cam"/></svg></button>
+      </div>
+    </section>
+
+    <!-- Ferramentas -->
+    <section class="panel" data-panel="tools" hidden>
+      <div class="cards">
+        <button class="card" id="t-open" data-tip="Abrir uma imagem no editor"><svg class="icon"><use href="#i-image"/></svg></button>
+        <button class="card" id="t-settings" data-tip="Configurações"><svg class="icon"><use href="#i-gear"/></svg></button>
+        <button class="card" id="t-shortcuts" data-tip="Atalhos de teclado"><svg class="icon"><use href="#i-keys"/></svg></button>
+      </div>
+      <div class="recent">
+        <div class="recent-head">Capturas recentes</div>
+        <ul id="recent-list"></ul>
+        <p class="recent-empty" id="recent-empty" hidden>Suas capturas aparecem aqui.</p>
+      </div>
+    </section>
+
+    <div class="status" id="status" hidden>
+      <div class="status-text" id="status-text"></div>
+      <button class="status-btn" id="status-btn" hidden>Cancelar</button>
+    </div>
+  </main>
+
+  <div class="tip" id="tip"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

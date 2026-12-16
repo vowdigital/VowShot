@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "VowShot — Captura de tela e gravação",
+  "short_name": "VowShot",
+  "version": "1.0.0",
+  "description": "Capture a página inteira, uma área ou a tela do computador, edite e baixe em PNG, JPG ou PDF. Grave a tela em vídeo.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "VowShot",
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "pages/options.html",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "contextMenus"
+  ],
+  "commands": {
+    "capture-full": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "Capturar a página inteira"
+    },
+    "capture-visible": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Capturar a área visível"
+    },
+    "capture-area": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Selecionar uma área para capturar"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+/* VowShot — tema compartilhado */
+:root {
+  --brand: #7C3AED;
+  --brand-600: #6D28D9;
+  --brand-700: #5B21B6;
+  --brand-400: #A78BFA;
+  --brand-100: #EDE9FE;
+  --brand-50: #F5F3FF;
+  --grad: linear-gradient(100deg, #6D28D9 0%, #8B5CF6 100%);
+  --ink: #1E1B2E;
+  --ink-2: #4B4763;
+  --muted: #8A87A0;
+  --line: #E6E4EE;
+  --line-2: #D9D6E4;
+  --bg: #F7F7FA;
+  --card: #FFFFFF;
+  --danger: #DC2626;
+  --ok: #059669;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(30, 27, 46, .06);
+  --shadow: 0 6px 24px rgba(30, 27, 46, .10);
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 14px/1.45 var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2);
+  background: #fff; color: var(--ink); font-weight: 600; font-size: 13px; white-space: nowrap;
+  transition: background .15s, border-color .15s, box-shadow .15s, transform .05s;
+}
+.btn:hover { border-color: var(--brand-400); background: var(--brand-50); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--brand-400); outline-offset: 2px; }
+.btn.primary { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(124, 58, 237, .28); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.spinner {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid var(--brand-100); border-top-color: var(--brand);
+  animation: vs-spin .8s linear infinite;
+}
+@keyframes vs-spin { to { transform: rotate(360deg); } }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 10px; font-weight: 500;
+  box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  max-width: min(640px, calc(100vw - 32px)); z-index: 1000;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.error { background: var(--danger); }
+.toast.info { background: var(--brand-700); }

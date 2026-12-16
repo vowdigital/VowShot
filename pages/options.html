@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>VowShot — Configurações</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="head">
+    <img src="../icons/icon128.png" alt="" width="44" height="44">
+    <div>
+      <div class="wordmark"><b>VOW</b>SHOT</div>
+      <div class="sub">Configurações</div>
+    </div>
+    <span class="saved" id="saved">Salvo</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Captura da página inteira</h2>
+
+      <div class="field">
+        <div class="label">
+          <b>Espera entre as rolagens</b>
+          <span>Aumente se imagens ou partes da página aparecerem em branco na captura.</span>
+        </div>
+        <div class="control">
+          <input type="range" id="scrollDelay" min="100" max="2000" step="50">
+          <output id="scrollDelay-out"></output>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">
+          <b>Altura máxima da captura</b>
+          <span>Protege contra páginas infinitas (feeds, redes sociais). Em pixels da página.</span>
+        </div>
+        <div class="control">
+          <select id="maxHeight">
+            <option value="15000">15.000 px</option>
+            <option value="30000">30.000 px</option>
+            <option value="50000">50.000 px</option>
+            <option value="80000">80.000 px</option>
+            <option value="120000">120.000 px</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">
+          <b>Resolução da imagem</b>
+          <span>“Da tela” deixa a imagem mais nítida em telas de alta densidade; “Padrão (1x)” gera arquivos menores.</span>
+        </div>
+        <div class="control">
+          <select id="scale">
+            <option value="device">Da tela (nítida)</option>
+            <option value="1x">Padrão (1x)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="switch-row">
+        <div class="label">
+          <b>Não repetir cabeçalhos e rodapés fixos</b>
+          <span>Mostra o menu fixo só no topo e o rodapé fixo só no fim da imagem.</span>
+        </div>
+        <input type="checkbox" class="switch" id="hideFixed">
+      </label>
+
+      <label class="switch-row">
+        <div class="label">
+          <b>Desligar animações durante a captura</b>
+          <span>Evita elementos “pela metade” em sites com efeitos ao rolar.</span>
+        </div>
+        <input type="checkbox" class="switch" id="disableAnimations">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Exportação</h2>
+
+      <div class="field">
+        <div class="label">
+          <b>Qualidade do JPG e do PDF</b>
+          <span>Valores maiores deixam a imagem mais fiel e o arquivo maior.</span>
+        </div>
+        <div class="control">
+          <input type="range" id="jpgQuality" min="0.6" max="1" step="0.01">
+          <output id="jpgQuality-out"></output>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">
+          <b>Tamanho padrão do PDF</b>
+          <span>“Página única” mantém a captura inteira sem cortes.</span>
+        </div>
+        <div class="control">
+          <select id="pdfSize">
+            <option value="single">Página única</option>
+            <option value="a4">A4</option>
+            <option value="letter">Carta</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="switch-row">
+        <div class="label"><b>Links clicáveis no PDF</b><span>Os links da página continuam funcionando no PDF.</span></div>
+        <input type="checkbox" class="switch" id="pdfLinks">
+      </label>
+
+      <label class="switch-row">
+        <div class="label"><b>Evitar cortar textos entre páginas</b><span>Em A4/Carta, procura um espaço em branco para quebrar a página.</span></div>
+        <input type="checkbox" class="switch" id="pdfSmartBreaks">
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Atalhos de teclado</h2>
+      <ul class="keys">
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> Capturar a página inteira</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> Capturar a área visível</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> Selecionar uma área</li>
+        <li><kbd>Esc</kbd> Cancelar uma captura em andamento</li>
+      </ul>
+      <button class="btn" id="open-shortcuts">Alterar atalhos</button>
+    </section>
+
+    <p class="foot">VowShot <span id="version"></span> · As capturas ficam salvas apenas neste computador.</p>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
